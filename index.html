@@ -9,144 +9,316 @@
 <meta property="og:image" content="assets/logo-nobg.png">
 <link rel="icon" href="assets/logo-nobg.png">
 <style>
-@font-face{font-family:Peyda;src:url(assets/Peyda-SemiBold.ttf) format("truetype");font-weight:500;font-display:swap}
-@font-face{font-family:Peyda;src:url(assets/Peyda-Black.ttf) format("truetype");font-weight:900;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(assets/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(assets/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-/* Layout: teal hero band with logo + thesis, three facts in a row, the newsletter form as the page's one job */
-:root{--teal:#225B7A;--orange:#F89736;--cream:#F8F7EA;--paper:#FFFFFF;--ink:#1D2328;--muted:#5D6870;--line:#DAD8C8;--head:#225B7A;
---font:Vazirmatn,Tahoma,"Segoe UI",sans-serif;--display:Peyda,Vazirmatn,Tahoma,sans-serif}
-@media (prefers-color-scheme:dark){:root{--cream:#141B20;--paper:#1C252C;--ink:#ECEBE2;--muted:#9AA6AD;--line:#2F3B44;--teal:#2C6F93;--head:#7FB9D6;color-scheme:dark}}
+/* Palette: coffee bean for headings and actions, dark khaki for text and footer,
+   sandy clay as the single accent, olive for secondary text. The figures band is brick. */
+:root{--primary:#75512F;--action:#575532;--action-hover:#43411F;--accent:#DAA86D;--khaki:#332D1D;--olive:#575532;--olive-bright:#A8A374;--page:#FDFBF4;--panel:#FFFEFA;--ink:#332D1D;--muted:#6B614C;--line:#E3DAC7;--on-dark:#F8F2E4;--focus:#75512F;
+--font:Vazirmatn,Tahoma,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--primary:#D9AE79;--action:#575532;--action-hover:#6B6943;--accent:#DAA86D;--khaki:#14110A;--olive:#A8A374;--olive-bright:#A8A374;--page:#17140D;--panel:#211C13;--ink:#F0E9D9;--muted:#B3A88F;--line:#3B3423;--on-dark:#F8F2E4;--focus:#DAA86D;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-weight:400;line-height:1.9;font-size:17px}
-.in{max-width:980px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
-.hero{background:var(--teal);color:#F8F7EA;position:relative;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;padding-block:56px 64px;position:relative;z-index:1}
-.hero img{width:120px;height:auto}
-.hero h1{margin:0;font-weight:900;font-size:clamp(2rem,5vw,3.1rem);line-height:1.35;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--orange)}
-.hero p{margin:12px 0 0;max-width:34em;opacity:.92}
-.hero .cta{display:inline-block;margin-top:20px;background:var(--orange);color:#1D2328;font-weight:900;padding:10px 24px;border-radius:6px;text-decoration:none}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.facts div{padding:26px 20px;border-inline-start:1px solid var(--line)}
-.facts div:first-child{border-inline-start:0}
-.facts b{display:block;font-weight:900;font-size:2.1rem;color:var(--head);line-height:1.4}
-.facts span{color:var(--muted);font-size:.92rem}
-.src{margin:10px auto 0;font-size:.8rem;color:var(--muted)}
-.src a{color:inherit}
-.about{padding-block:32px 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.about h2,.join h2{font-weight:900;font-size:1.45rem;margin:0 0 8px;color:var(--head)}
-.about p{margin:0}
-.join{background:var(--paper);border-top:4px solid var(--orange)}
-.join .in{padding-block:44px 56px;display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
-.join .lead{color:var(--muted)}
-form{display:flex;flex-direction:column;gap:22px;min-width:0}
-fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0}
-legend,label.q{font-weight:900;font-size:1rem;padding:0;margin-bottom:6px;display:block}
-legend small,label.q small{font-weight:500;color:var(--muted)}
-input[type=text]{font:inherit;font-size:1rem;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--cream);color:var(--ink);width:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-weight:400;line-height:1.85;font-size:17px}
+.in{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+a{color:var(--primary)}
+h1,h2,h3,legend,label.q,p.q,button,.msg{font-weight:700}
+[hidden]{display:none!important}
+.skip{position:absolute;inset-inline-start:-9999px;top:0;background:var(--action);color:var(--on-dark);padding:10px 16px;z-index:9}
+.skip:focus{inset-inline-start:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Masthead */
+.site-head{border-bottom:1px solid var(--line);background:var(--page)}
+.site-head .in{display:flex;align-items:center;gap:28px;padding-block:16px}
+.brand{display:inline-flex;align-items:center;text-decoration:none}
+.brand picture{display:block}
+.brand img{height:68px;width:auto;display:block}
+.nav{margin-inline-start:auto;display:flex;align-items:center;gap:26px;font-size:.95rem}
+.nav a{color:var(--ink);text-decoration:none;padding-block:4px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-bottom-color:var(--accent)}
+
+/* Hero: text beside a portrait documentary photograph */
+.hero{padding-block:clamp(40px,6vw,76px) clamp(40px,6vw,80px)}
+.hero .in{display:flex;align-items:center;gap:clamp(28px,5vw,64px)}
+.hero-copy{flex:1 1 auto;min-width:0}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:.82rem;letter-spacing:.01em;color:var(--olive)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--accent);flex:none}
+.hero h1{margin:0;font-size:clamp(2.1rem,4.6vw,3.1rem);line-height:1.28;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--olive)}
+.hero .lead{margin:20px 0 0;max-width:33em;font-size:1.06rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px}
+.btn{display:inline-block;background:var(--action);color:var(--on-dark);text-decoration:none;padding:12px 24px;border-radius:4px;font-weight:700;font-size:1rem}
+.btn:hover{background:var(--action-hover)}
+.link-more{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;color:var(--primary);padding:12px 4px;border-bottom:1px solid var(--line)}
+.link-more:hover,.link-more:focus-visible{border-bottom-color:var(--accent)}
+.hero-media{margin:0;flex:0 0 42%;max-width:42%}
+.hero-media picture,.hero-media img{display:block;width:100%}
+.hero-media img{height:auto;border-radius:4px;border:1px solid var(--line);background:var(--panel)}
+
+/* Figures band: brick texture under a deep khaki wash so it reads as wall, not wallpaper */
+.stats{position:relative;border-block:1px solid var(--line);background:#2B2517 url("assets/brick-bg.jpeg") center/760px repeat;color:#EFE8D8}
+.stats::before{content:"";position:absolute;inset:0;background:rgba(51,45,29,.88);pointer-events:none}
+.stats>*{position:relative}
+.stats .grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:clamp(24px,3vw,36px) clamp(16px,2.4vw,30px);border-inline-start:1px solid rgba(248,242,228,.18)}
+.stat:first-child{border-inline-start:0}
+.stat b{display:block;font-size:clamp(2.1rem,3.6vw,2.75rem);line-height:1.2;color:var(--accent);letter-spacing:-.01em}
+.stat span{display:block;margin-top:8px;font-size:.92rem;line-height:1.75;color:rgba(248,242,228,.8);max-width:24em}
+.src{margin:0 auto;padding-block:0 18px;font-size:.78rem;color:rgba(248,242,228,.7)}
+.src a{color:inherit;text-decoration:underline;text-decoration-color:rgba(248,242,228,.35);text-underline-offset:3px}
+.src a:hover{text-decoration-color:var(--accent)}
+
+/* About */
+.about{padding-block:clamp(48px,7vw,80px)}
+.about .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+.about h2{margin:0 0 14px;font-size:1.3rem;line-height:1.6}
+.about h2::before{content:"";display:block;width:26px;height:2px;background:var(--accent);margin-bottom:16px}
+.about p{margin:0;color:var(--muted)}
+
+/* Newsletter panel */
+.join{padding-block:clamp(48px,7vw,80px);border-top:1px solid var(--line)}
+.panel{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--primary);border-radius:6px;padding:clamp(24px,4vw,44px)}
+.panel .in2{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,4.5vw,56px)}
+.panel h2{margin:0 0 12px;font-size:1.55rem;line-height:1.5}
+.panel .lead{margin:0;color:var(--muted);max-width:26em}
+form{display:flex;flex-direction:column;gap:24px;min-width:0}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+legend,label.q,p.q{font-size:.97rem;padding:0;margin:0;display:block}
+legend small,label.q small{font-weight:400;color:var(--muted)}
+.hint{margin:0;font-size:.83rem;color:var(--muted)}
+input[type=text]{font:inherit;font-size:1rem;padding:11px 14px;border:1px solid var(--line);border-radius:4px;background:var(--page);color:var(--ink);width:100%}
+input[type=text]:focus{border-color:var(--primary)}
+label.fld{display:block;font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:6px}
+label.fld small{font-weight:400;color:var(--muted)}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.93rem;background:var(--cream)}
-.opts input{accent-color:var(--teal)}
-.opts label:has(input:checked){border-color:var(--teal);background:var(--teal);color:#F8F7EA}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{font:inherit;font-weight:900;font-size:1.05rem;background:var(--teal);color:#F8F7EA;border:0;border-radius:6px;padding:13px;cursor:pointer}
-button:disabled{opacity:.6}
-:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.msg{font-weight:900;padding:12px 14px;border-radius:6px;display:none}
-.msg.ok{display:block;background:#E3F1E8;color:#205C38}.msg.err{display:block;background:#FBE4DA;color:#8A2E0E}
-h1,h2,.facts b,.cta,legend,label.q,button,.msg{font-family:var(--display)}
-legend small,label.q small{font-family:var(--font);font-weight:400}
-footer{padding-block:28px;color:var(--muted);font-size:.9rem}
-footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-footer a{color:inherit}
-@media (max-width:720px){.hero .in,.about,.join .in{grid-template-columns:1fr}.hero img{width:86px}.facts{grid-template-columns:1fr}.facts div{border-inline-start:0;border-top:1px solid var(--line)}.row{grid-template-columns:1fr}}
+.opts label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer;font-size:.9rem;background:transparent;color:var(--ink)}
+.opts label:hover{border-color:var(--primary)}
+.opts input{accent-color:var(--action)}
+.opts label:has(input:checked){border-color:var(--action);background:var(--action);color:var(--on-dark)}
+#groups{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{font:inherit;font-size:1rem;background:var(--action);color:var(--on-dark);border:0;border-radius:4px;padding:13px;cursor:pointer}
+button:hover{background:var(--action-hover)}
+button:disabled{opacity:.6;cursor:default}
+.msg{padding:12px 14px;border-radius:4px;display:none;font-size:.95rem}
+.msg.ok{display:block;background:#E9EDD7;color:#3E4A20}
+.msg.err{display:block;background:#F6E3D3;color:#783A14}
+
+/* Footer */
+.site-foot{background:var(--khaki);color:#EDE6D6}
+.site-foot a{color:var(--on-dark)}
+.site-foot .top{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:36px;padding-block:clamp(32px,4.5vw,48px)}
+.site-foot .brand img{height:52px}
+.site-foot p{margin:14px 0 0;max-width:24em;font-size:.9rem;line-height:1.8;opacity:.85}
+.site-foot h3{margin:0 0 12px;font-size:.82rem;font-weight:700;letter-spacing:.04em;color:#C9BFA6}
+.site-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+.site-foot ul a{text-decoration:none;border-bottom:1px solid transparent}
+.site-foot ul a:hover,.site-foot ul a:focus-visible{border-bottom-color:var(--accent)}
+
+@media (max-width:860px){
+  .hero .in{flex-direction:column;align-items:stretch;gap:24px}
+  .hero-copy{display:contents}
+  .hero-head{order:1}
+  .hero-media{order:2;flex:none;width:100%;max-width:min(100%,430px);margin-inline:auto}
+  .hero-body{order:3}
+  .hero-body .lead{margin-top:0}
+  .about .in{grid-template-columns:1fr;gap:32px}
+  .panel .in2{grid-template-columns:1fr}
+  .stats .grid{grid-template-columns:1fr}
+  .stat{border-inline-start:0;border-top:1px solid rgba(248,242,228,.18);padding-block:22px}
+  .stat:first-child{border-top:0}
+  .stat b{font-size:2rem}
+  .stat span{margin-top:2px}
+  .stats{background-size:560px auto}
+  .site-foot .top{grid-template-columns:1fr 1fr}
+  .site-foot .brandcol{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .site-head .in{gap:14px;flex-wrap:wrap}
+  .brand img{height:46px}
+  .nav{gap:16px;font-size:.9rem}
+  .row{grid-template-columns:1fr}
+  /* Hero becomes a full-bleed portrait photo with the headline laid over it;
+     the summary and actions follow underneath on the page background. */
+  .hero{padding-block:0}
+  .hero .in{display:grid;grid-template-columns:1fr;gap:0;max-width:none;padding:0}
+  .hero-head{grid-area:1/1;align-self:end;z-index:2;padding:132px max(20px,env(safe-area-inset-right)) 24px max(20px,env(safe-area-inset-left));
+    color:#F8F2E4;background:linear-gradient(to top,rgba(51,45,29,.94) 0%,rgba(51,45,29,.72) 55%,rgba(51,45,29,0) 100%)}
+  .hero-head .eyebrow{color:rgba(248,242,228,.86)}
+  .hero h1{font-size:clamp(1.95rem,7.4vw,2.4rem)}
+  .hero h1 em{color:var(--olive-bright)}
+  .hero-media{grid-area:1/1;z-index:1;width:100%;max-width:none;margin:0}
+  .hero-media img{border:0;border-radius:0}
+  .hero-body{padding:26px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left))}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="hero">
+<a class="skip" href="#main">رفتن به محتوا</a>
+
+<header class="site-head">
   <div class="in">
-    <img src="assets/logo-white-nobg.png" alt="لوگوی محق">
-    <div>
-      <h1>مسکن، <em>جای زندگی</em> است؛<br>نه کالای سرمایه‌ای.</h1>
-      <p>محق سازمان مردم‌نهاد حمایت از مستأجران است. نه خیریه‌ایم، نه ناظر منفعل؛ می‌خواهیم مستأجران صاحب حق، صدا و کرامت باشند و از سکونت امن و پایدار بهره‌مند شوند.</p>
-      <a class="cta" href="#join">عضویت در خبرنامه</a>
-    </div>
+    <a class="brand" href="./" aria-label="محق — صفحه اصلی">
+      <picture>
+        <source srcset="assets/logo-white-nobg.png" media="(prefers-color-scheme: dark)">
+        <img src="assets/logo-nobg.png" alt="محق">
+      </picture>
+    </a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="research/">پژوهش</a>
+      <a href="#about">درباره محق</a>
+      <a href="#join">خبرنامه</a>
+    </nav>
   </div>
 </header>
 
-<section class="facts in" aria-label="آمار اجاره‌نشینی">
-  <div><b>بیش از ۵۱٪</b><span>جمعیت تهران مستأجرند</span></div>
-  <div><b>۱۱ برابر</b><span>رشد اجاره در تهران از ۱۳۹۶ تا ۱۴۰۳؛ حداقل دستمزد فقط ۸ برابر شد</span></div>
-  <div><b>۴۲٪</b><span>هزینه خانوار شهری صرف مسکن می‌شود (۱۴۰۴)</span></div>
-</section>
-<p class="src in">منبع: مرکز آمار ایران، شورای عالی کار، طرح هزینه و درآمد خانوار ۱۴۰۴ · <a href="https://hrahmadi.github.io/gasoline-true-price/">جزئیات و نمودارها</a></p>
+<main id="main">
 
-<section class="about in">
-  <div>
-    <h2>چرا محق؟</h2>
-    <p>اجاره‌نشینی در جهان الگویی عادی و شرافتمندانه است، اما در ایران به تله‌ای برای ناامنی بدل شده؛ نه قانون حمایت کافی می‌کند، نه تشکلی برای چانه‌زنی هست. این سکوت جز با صدای جمعی و سازمان‌یافته مستأجران شکسته نمی‌شود.</p>
-  </div>
-  <div>
-    <h2>چه می‌کنیم؟</h2>
-    <p>آگاهی‌رسانی درباره حقوق مستأجران، پژوهش درباره بازار اجاره، روایت تجربه‌های واقعی و پیگیری حق مسکن مندرج در اصل ۳۱ قانون اساسی، از راه رسانه، نشست و مطالبه‌گری جمعی.</p>
-  </div>
-</section>
-
-<section class="join" id="join">
-  <div class="in">
-    <div>
-      <h2>عضویت در خبرنامه</h2>
-      <p class="lead">خبرها، حقوق قانونی مستأجران و رویدادهای محق را برایتان می‌فرستیم. سه پرسش کوتاه کمک می‌کند بهتر بشناسیمتان.</p>
-    </div>
-    <form id="f" novalidate>
-      <div class="row">
-        <div><label class="q" for="name">نام <small>(اختیاری)</small></label><input type="text" id="name" name="name" autocomplete="name"></div>
-        <div><label class="q" for="contact">شماره موبایل یا ایمیل</label><input type="text" id="contact" name="contact" required placeholder="۰۹۱۲… یا name@mail.com"></div>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="in">
+      <div class="hero-copy">
+        <div class="hero-head">
+          <p class="eyebrow">سازمان مردم‌نهاد حمایت از مستأجران</p>
+          <h1 id="hero-title">مسکن، <em>جای زندگی</em> است؛<br>نه کالای سرمایه‌ای.</h1>
+        </div>
+        <div class="hero-body">
+          <p class="lead">محق سازمان مردم‌نهاد حمایت از مستأجران است. نه خیریه‌ایم، نه ناظر منفعل؛ می‌خواهیم مستأجران صاحب حق، صدا و کرامت باشند و از سکونت امن و پایدار بهره‌مند شوند.</p>
+          <div class="actions">
+            <a class="btn" href="#join">عضویت در خبرنامه</a>
+            <a class="link-more" href="research/">پژوهش‌ها</a>
+          </div>
+        </div>
       </div>
-      <fieldset>
-        <legend>۱. وضعیت سکونت شما چیست؟</legend>
-        <div class="opts">
-          <label><input type="radio" name="housing" value="مستأجر"> مستأجرم</label>
-          <label><input type="radio" name="housing" value="با خانواده"> با خانواده زندگی می‌کنم</label>
-          <label><input type="radio" name="housing" value="هم‌خانگی/پانسیون"> هم‌خانه / پانسیون</label>
-          <label><input type="radio" name="housing" value="مالک"> مالک یا موجرم</label>
-          <label><input type="radio" name="housing" value="سایر"> سایر</label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>۲. مهم‌ترین دغدغه‌تان؟ <small>(چند گزینه)</small></legend>
-        <div class="opts">
-          <label><input type="checkbox" name="concern" value="افزایش اجاره"> افزایش اجاره و ودیعه</label>
-          <label><input type="checkbox" name="concern" value="تخلیه و جابه‌جایی"> تخلیه و جابه‌جایی اجباری</label>
-          <label><input type="checkbox" name="concern" value="قرارداد و حقوق قانونی"> قرارداد و حقوق قانونی</label>
-          <label><input type="checkbox" name="concern" value="کیفیت خانه"> کیفیت و ایمنی خانه</label>
-          <label><input type="checkbox" name="concern" value="مستقل شدن"> نتوانستن برای مستقل شدن</label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>۳. دوست دارید چطور همراه باشید؟</legend>
-        <div class="opts">
-          <label><input type="radio" name="level" value="خبرنامه" checked> فقط خبرها را بگیرم</label>
-          <label><input type="radio" name="level" value="رویدادها"> در رویدادها و نشست‌ها شرکت کنم</label>
-          <label><input type="radio" name="level" value="داوطلب"> داوطلبانه کمک کنم</label>
-        </div>
-        <input type="text" id="skill" name="skill" placeholder="تخصص یا علاقه‌تان (حقوق، طراحی، پژوهش، فیلم…)" hidden>
-      </fieldset>
-      <button id="send">ثبت در خبرنامه</button>
-      <div class="msg" id="msg" role="status"></div>
-    </form>
-  </div>
-</section>
+      <figure class="hero-media">
+        <picture>
+          <source srcset="assets/hero-gif-final-poster.jpg" media="(prefers-reduced-motion: reduce)">
+          <img src="assets/hero-gif-final.gif" width="508" height="764" decoding="async"
+               alt="ساختمان مسکونی‌ای در تهران؛ ساکنان روی بالکن‌ها، مغازه‌ها در طبقه همکف و درختان شکوفه‌دار کنار خیابان.">
+        </picture>
+      </figure>
+    </div>
+  </section>
 
-<footer><div class="in"><span>سازمان مردم‌نهاد حمایت از مستأجران محق</span><span>اینستاگرام: <a href="https://instagram.com/mohegh.ngo" dir="ltr">@mohegh.ngo</a> · تلگرام: <a href="https://t.me/Ejareneshini" dir="ltr">@Ejareneshini</a></span></div></footer>
+  <section class="stats" aria-label="آمار اجاره‌نشینی">
+    <div class="in grid">
+      <div class="stat"><b>بیش از ۵۱٪</b><span>جمعیت تهران مستأجرند</span></div>
+      <div class="stat"><b>۱۱ برابر</b><span>رشد اجاره در تهران از ۱۳۹۶ تا ۱۴۰۳؛ حداقل دستمزد فقط ۸ برابر شد</span></div>
+      <div class="stat"><b>۴۲٪</b><span>هزینه خانوار شهری صرف مسکن می‌شود (۱۴۰۴)</span></div>
+    </div>
+    <p class="src in">منبع: مرکز آمار ایران، شورای عالی کار، طرح هزینه و درآمد خانوار ۱۴۰۴ · <a href="https://hrahmadi.github.io/gasoline-true-price/">جزئیات و نمودارها</a></p>
+  </section>
+
+  <section class="about in" id="about">
+    <div>
+      <h2>چرا محق؟</h2>
+      <p>اجاره‌نشینی در جهان الگویی عادی و شرافتمندانه است، اما در ایران به تله‌ای برای ناامنی بدل شده؛ نه قانون حمایت کافی می‌کند، نه تشکلی برای چانه‌زنی هست. این سکوت جز با صدای جمعی و سازمان‌یافته مستأجران شکسته نمی‌شود.</p>
+    </div>
+    <div>
+      <h2>چه می‌کنیم؟</h2>
+      <p>آگاهی‌رسانی درباره حقوق مستأجران، پژوهش درباره بازار اجاره، روایت تجربه‌های واقعی و پیگیری حق مسکن مندرج در اصل ۳۱ قانون اساسی، از راه رسانه، نشست و مطالبه‌گری جمعی.</p>
+    </div>
+  </section>
+
+  <section class="join" id="join" aria-labelledby="join-title">
+    <div class="in">
+      <div class="panel"><div class="in2">
+        <div>
+          <h2 id="join-title">عضویت در خبرنامه</h2>
+          <p class="lead">خبرها، حقوق قانونی مستأجران و رویدادهای محق را برایتان می‌فرستیم. سه پرسش کوتاه کمک می‌کند بهتر بشناسیمتان.</p>
+        </div>
+        <form id="f" novalidate>
+          <div class="row">
+            <div><label class="fld" for="name">نام <small>(اختیاری)</small></label><input type="text" id="name" name="name" autocomplete="name"></div>
+            <div><label class="fld" for="contact">شماره موبایل یا ایمیل</label><input type="text" id="contact" name="contact" required placeholder="۰۹۱۲… یا name@mail.com"></div>
+          </div>
+          <fieldset>
+            <legend>۱. وضعیت سکونت شما چیست؟</legend>
+            <div class="opts">
+              <label><input type="radio" name="housing" value="مستأجر"> مستأجرم</label>
+              <label><input type="radio" name="housing" value="با خانواده"> با خانواده زندگی می‌کنم</label>
+              <label><input type="radio" name="housing" value="هم‌خانگی/پانسیون"> هم‌خانه / پانسیون</label>
+              <label><input type="radio" name="housing" value="مالک"> مالک یا موجرم</label>
+              <label><input type="radio" name="housing" value="سایر"> سایر</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>۲. مهم‌ترین دغدغه‌تان؟ <small>(چند گزینه)</small></legend>
+            <div class="opts">
+              <label><input type="checkbox" name="concern" value="افزایش اجاره"> افزایش اجاره و ودیعه</label>
+              <label><input type="checkbox" name="concern" value="تخلیه و جابه‌جایی"> تخلیه و جابه‌جایی اجباری</label>
+              <label><input type="checkbox" name="concern" value="قرارداد و حقوق قانونی"> قرارداد و حقوق قانونی</label>
+              <label><input type="checkbox" name="concern" value="کیفیت خانه"> کیفیت و ایمنی خانه</label>
+              <label><input type="checkbox" name="concern" value="مستقل شدن"> نتوانستن برای مستقل شدن</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>۳. دوست دارید چطور همراه باشید؟</legend>
+            <div class="opts">
+              <label><input type="radio" name="level" value="خبرنامه" checked> فقط خبرها را بگیرم</label>
+              <label><input type="radio" name="level" value="رویدادها"> در رویدادها و نشست‌ها شرکت کنم</label>
+              <label><input type="radio" name="level" value="داوطلب"> داوطلبانه کمک کنم</label>
+            </div>
+            <input type="text" id="skill" name="skill" placeholder="تخصص یا علاقه‌تان (حقوق، طراحی، پژوهش، فیلم…)" hidden>
+          </fieldset>
+          <fieldset>
+            <legend>۴. همکاری داوطلبانه</legend>
+            <div class="opts">
+              <label><input type="checkbox" id="volunteer" name="volunteer" value="بله"> می‌خواهم داوطلبانه با محق همکاری کنم</label>
+            </div>
+            <div id="groups" hidden>
+              <p class="q">اگر بله، در کدام گروه؟</p>
+              <p class="hint">می‌توانید چند مورد را انتخاب کنید.</p>
+              <div class="opts">
+                <label><input type="checkbox" name="group" value="رسانه (سوشال)"> رسانه (سوشال)</label>
+                <label><input type="checkbox" name="group" value="ارتباطات"> ارتباطات</label>
+                <label><input type="checkbox" name="group" value="پژوهش"> پژوهش</label>
+              </div>
+            </div>
+          </fieldset>
+          <button id="send">ثبت در خبرنامه</button>
+          <div class="msg" id="msg" role="status"></div>
+        </form>
+      </div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="in top">
+    <div class="brandcol">
+      <a class="brand" href="./" aria-label="محق — صفحه اصلی"><img src="assets/logo-white-nobg.png" alt="محق"></a>
+      <p>سازمان مردم‌نهاد حمایت از مستأجران</p>
+    </div>
+    <nav aria-label="پیوندهای پانوشت">
+      <h3>پیوندها</h3>
+      <ul>
+        <li><a href="research/">پژوهش</a></li>
+        <li><a href="#about">درباره محق</a></li>
+        <li><a href="#join">عضو خبرنامه</a></li>
+        <li><a href="jobs/">فرصت‌های همکاری</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3>در شبکه‌ها</h3>
+      <ul>
+        <li><a href="https://instagram.com/mohegh.ngo" dir="ltr" rel="noopener">@mohegh.ngo</a></li>
+        <li><a href="https://t.me/Ejareneshini" dir="ltr" rel="noopener">@Ejareneshini</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
 
 <script>
 // Where submissions go: paste the Google Apps Script web-app URL here (see apps_script.gs).
 const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyQhnAMIeL7a5lNihqbRrmpk2ZVzcola2AFzOtZICIB0brZu-OtAzJeMXv1UAqefZkJ/exec";
 
-const f = document.getElementById('f'), msg = document.getElementById('msg'), skill = document.getElementById('skill');
-f.addEventListener('change', () => { skill.hidden = f.level.value !== 'داوطلب'; });
+const f = document.getElementById('f'), msg = document.getElementById('msg'), skill = document.getElementById('skill'),
+  vol = document.getElementById('volunteer'), groups = document.getElementById('groups');
+f.addEventListener('change', () => {
+  skill.hidden = f.level.value !== 'داوطلب';
+  groups.hidden = !vol.checked;
+});
 const toEn = s => s.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 function say(t, ok) { msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
 f.addEventListener('submit', async e => {
@@ -156,14 +328,17 @@ f.addEventListener('submit', async e => {
   const isPhone = /^(\+98|0098|0)?9\d{9}$/.test(contact.replace(/[\s-]/g, ''));
   if (!isMail && !isPhone) { say('شماره موبایل یا ایمیل معتبر وارد کنید.'); f.contact.focus(); return; }
   if (!f.housing.value) { say('لطفاً به پرسش ۱ پاسخ دهید.'); return; }
+  const pickedGroups = [...f.querySelectorAll('[name=group]:checked')].map(i => i.value).join('، ');
+  if (vol.checked && !pickedGroups) { say('لطفاً مشخص کنید در کدام گروه داوطلب همکاری هستید.'); return; }
   const data = { time: new Date().toISOString(), name: f.name.value.trim(), contact, housing: f.housing.value,
     concerns: [...f.querySelectorAll('[name=concern]:checked')].map(i => i.value).join('، '),
-    level: f.level.value, skill: skill.value.trim() };
+    level: f.level.value, skill: skill.value.trim(),
+    volunteer: vol.checked ? 'بله' : 'خیر', groups: pickedGroups };
   if (!FORM_ENDPOINT) { say('فرم هنوز به برگه ثبت وصل نشده است.'); console.log(data); return; }
   const b = document.getElementById('send'); b.disabled = true; b.textContent = 'در حال ثبت…';
   try {
     await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
-    f.reset(); skill.hidden = true; say('ثبت شد. ممنون که همراه محق هستید.', true);
+    f.reset(); skill.hidden = true; groups.hidden = true; say('ثبت شد. ممنون که همراه محق هستید.', true);
   } catch (err) { say('ارسال نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید.'); }
   b.disabled = false; b.textContent = 'ثبت در خبرنامه';
 });

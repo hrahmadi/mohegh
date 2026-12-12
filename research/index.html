@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پژوهش‌ها | محق</title>
+<meta name="description" content="گزارش‌ها و تحلیل‌های مرتبط با بازار اجاره و حقوق مستأجران.">
+<meta property="og:title" content="پژوهش‌ها | محق">
+<meta property="og:image" content="../assets/logo-nobg.png">
+<link rel="icon" href="../assets/logo-nobg.png">
+<style>
+@font-face{font-family:Vazirmatn;src:url(../assets/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(../assets/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Same system as the homepage: creamy near-white page, coffee bean for titles,
+   olive for actions, sandy clay only as a hairline accent. Entries are rules, not cards. */
+:root{--primary:#75512F;--action:#575532;--action-hover:#43411F;--accent:#DAA86D;--khaki:#332D1D;--olive:#575532;--olive-bright:#A8A374;--page:#FDFBF4;--panel:#FFFEFA;--ink:#332D1D;--muted:#6B614C;--line:#E3DAC7;--on-dark:#F8F2E4;--focus:#75512F;
+--font:Vazirmatn,Tahoma,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--primary:#D9AE79;--action:#575532;--action-hover:#6B6943;--accent:#DAA86D;--khaki:#14110A;--olive:#A8A374;--olive-bright:#A8A374;--page:#17140D;--panel:#211C13;--ink:#F0E9D9;--muted:#B3A88F;--line:#3B3423;--on-dark:#F8F2E4;--focus:#DAA86D;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-weight:400;line-height:1.85;font-size:17px}
+.in{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+a{color:var(--primary)}
+h1,h2,h3{font-weight:700}
+.skip{position:absolute;inset-inline-start:-9999px;top:0;background:var(--action);color:var(--on-dark);padding:10px 16px;z-index:9}
+.skip:focus{inset-inline-start:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Masthead (identical to the homepage) */
+.site-head{border-bottom:1px solid var(--line);background:var(--page)}
+.site-head .in{display:flex;align-items:center;gap:28px;padding-block:16px}
+.brand{display:inline-flex;align-items:center;text-decoration:none}
+.brand picture{display:block}
+.brand img{height:68px;width:auto;display:block}
+.nav{margin-inline-start:auto;display:flex;align-items:center;gap:26px;font-size:.95rem}
+.nav a{color:var(--ink);text-decoration:none;padding-block:4px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-bottom-color:var(--accent)}
+.nav a[aria-current=page]{border-bottom-color:var(--action)}
+
+/* Page title */
+.page-head{padding-block:clamp(36px,6vw,68px) clamp(24px,4vw,40px)}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:.82rem;letter-spacing:.01em;color:var(--olive)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--accent);flex:none}
+.page-head h1{margin:0;font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.3;letter-spacing:-.01em;color:var(--primary);text-wrap:balance}
+.page-head .lead{margin:16px 0 0;max-width:38em;font-size:1.05rem;color:var(--muted)}
+.count{margin:0;font-size:.82rem;color:var(--olive)}
+
+/* Entries */
+main{padding-block:8px clamp(48px,7vw,80px)}
+.entries{border-top:1px solid var(--line)}
+.entry{padding-block:clamp(26px,4vw,40px);border-bottom:1px solid var(--line)}
+.tag{margin:0 0 10px;font-size:.82rem;font-weight:700;color:var(--olive)}
+.entry h2{margin:0 0 10px;font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.6;text-wrap:balance}
+.entry h2 a{color:var(--primary);text-decoration:none}
+.entry h2 a:hover,.entry h2 a:focus-visible{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.meta{margin:0 0 14px;font-size:.86rem;color:var(--muted)}
+.entry .body{margin:0 0 22px;max-width:44em;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn{display:inline-block;background:var(--action);color:var(--on-dark);text-decoration:none;padding:10px 20px;border-radius:4px;font-weight:700;font-size:.95rem}
+.btn:hover{background:var(--action-hover)}
+.link{font-weight:700;font-size:.95rem;text-decoration:none;color:var(--primary);padding-block:8px;border-bottom:1px solid var(--line)}
+.link:hover,.link:focus-visible{border-bottom-color:var(--accent)}
+
+/* Footer (identical to the homepage) */
+.site-foot{background:var(--khaki);color:#EDE6D6}
+.site-foot a{color:var(--on-dark)}
+.site-foot .top{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:36px;padding-block:clamp(32px,4.5vw,48px)}
+.site-foot .brand img{height:52px}
+.site-foot p{margin:14px 0 0;max-width:24em;font-size:.9rem;line-height:1.8;opacity:.85}
+.site-foot h3{margin:0 0 12px;font-size:.82rem;font-weight:700;letter-spacing:.04em;color:#C9BFA6}
+.site-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+.site-foot ul a{text-decoration:none;border-bottom:1px solid transparent}
+.site-foot ul a:hover,.site-foot ul a:focus-visible{border-bottom-color:var(--accent)}
+
+@media (max-width:860px){
+  .site-foot .top{grid-template-columns:1fr 1fr}
+  .site-foot .brandcol{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .site-head .in{gap:14px;flex-wrap:wrap}
+  .brand img{height:46px}
+  .nav{gap:16px;font-size:.9rem}
+  .actions{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+
+<header class="site-head">
+  <div class="in">
+    <a class="brand" href="../" aria-label="محق — صفحه اصلی">
+      <picture>
+        <source srcset="../assets/logo-white-nobg.png" media="(prefers-color-scheme: dark)">
+        <img src="../assets/logo-nobg.png" alt="محق">
+      </picture>
+    </a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="../">خانه</a>
+      <a href="./" aria-current="page">پژوهش</a>
+      <a href="../#join">خبرنامه</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="in page-head">
+    <p class="eyebrow">پژوهش</p>
+    <h1>پژوهش‌ها</h1>
+    <p class="lead">گزارش‌ها و تحلیل‌هایی که برای فهم و پیگیری وضعیت مسکن استیجاری در ایران خواندنی می‌دانیم.</p>
+  </div>
+
+  <div class="in">
+    <p class="count">۱ پژوهش</p>
+    <div class="entries">
+
+      <article class="entry">
+        <p class="tag">گزارش نظارتی · مرکز پژوهش‌های مجلس شورای اسلامی</p>
+        <h2><a href="https://report.mrc.ir/article_12019.html" target="_blank" rel="noopener">پایداری ساختاری جامعه‌محور: الزامات سیاستی حمایت از خانوارهای مستأجر در وضعیت جنگ و پساجنگ</a></h2>
+        <p class="meta">مسعود فراهانی · دفتر مطالعات اجتماعی · مهر ۱۴۰۵</p>
+        <p class="body">این گزارش با این فرض آغاز می‌شود که فشار جنگ به‌طور یکسان بر همه گروه‌های اجتماعی توزیع نمی‌شود و سنگین‌ترین بار آن بر دوش خانوارهای مستأجر می‌افتد. نویسنده ثبات سکونتی را یکی از کارکردهای حیاتی جامعه می‌داند که حفظ آن، حتی بر سودآوری بازار اجاره اولویت دارد، و در قالب هشت محور عملیاتی — از تمدید الزام‌آور قراردادها و ممنوعیت تخلیه تا کنترل اجاره و راه‌اندازی «درگاه اورژانس مسکونی» — بسته‌ای سیاستی برای سه وضعیت جنگ فعال، پساجنگ متزلزل و پساجنگ قطعی پیشنهاد می‌کند.</p>
+        <div class="actions">
+          <a class="btn" href="https://report.mrc.ir/article_12019_172188c0dacb487075bdc0c9afd757b2.pdf" target="_blank" rel="noopener">اصل گزارش (PDF)</a>
+          <a class="link" href="https://report.mrc.ir/article_12019.html" target="_blank" rel="noopener">صفحه گزارش</a>
+          <a class="link" href="https://doi.org/10.22034/mrc.report.21985" target="_blank" rel="noopener">DOI</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in top">
+    <div class="brandcol">
+      <a class="brand" href="../" aria-label="محق — صفحه اصلی"><img src="../assets/logo-white-nobg.png" alt="محق"></a>
+      <p>سازمان مردم‌نهاد حمایت از مستأجران</p>
+    </div>
+    <nav aria-label="پیوندهای پانوشت">
+      <h3>پیوندها</h3>
+      <ul>
+        <li><a href="../">صفحه اصلی</a></li>
+        <li><a href="../#about">درباره محق</a></li>
+        <li><a href="../#join">عضو خبرنامه</a></li>
+        <li><a href="../jobs/">فرصت‌های همکاری</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3>در شبکه‌ها</h3>
+      <ul>
+        <li><a href="https://instagram.com/mohegh.ngo" dir="ltr" rel="noopener">@mohegh.ngo</a></li>
+        <li><a href="https://t.me/Ejareneshini" dir="ltr" rel="noopener">@Ejareneshini</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

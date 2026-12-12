@@ -4,7 +4,7 @@
  * 2. Deploy → New deployment → type "Web app" → Execute as: Me → Who has access: Anyone → Deploy.
  * 3. Copy the web-app URL into FORM_ENDPOINT in index.html and push.
  */
-const HEADERS = ['time', 'name', 'contact', 'housing', 'concerns', 'level', 'skill'];
+const HEADERS = ['time', 'name', 'contact', 'housing', 'concerns', 'level', 'skill', 'volunteer', 'groups'];
 
 function doPost(e) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
