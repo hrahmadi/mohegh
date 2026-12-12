@@ -1,2 +1,13 @@
 .DS_Store
 docs/
+
+# Source artwork and working files — never published, never committed.
+# The only image assets the site references are hero-gif-final.gif,
+# hero-gif-final-poster.jpg, brick-bg.jpeg and the logo/font files.
+*.psd
+*.aep
+*.ai
+assets/gif/
+/assets/Four Seasons Cleaner.gif
+/assets/Four Seasons on a Tehran Street-1.gif
+/assets/Four Seasons on the City Block-2.gif
